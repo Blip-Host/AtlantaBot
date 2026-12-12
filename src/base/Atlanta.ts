@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import {
 	Client,
 	Collection,
@@ -78,8 +80,12 @@ export default class Atlanta extends Client {
 		};
 
 		this.player = new Player(this as any);
+		const giveawaysStorage = path.join(config.dataDir, "giveaways.json");
+		if (config.dataDir !== ".") {
+			fs.mkdirSync(config.dataDir, { recursive: true });
+		}
 		this.giveawaysManager = new GiveawaysManager(this as any, {
-			storage: "./giveaways.json",
+			storage: giveawaysStorage,
 			default: {
 				botsCanWin: false,
 				embedColor: "#FF0000",

@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import chalk from "chalk";
 import fs from "fs/promises";
 import path from "path";
+import { pathToFileURL } from "url";
 import { DefaultExtractors } from "@discord-player/extractor";
 
 import { config } from "./config.js";
@@ -52,7 +53,7 @@ async function init(): Promise<void> {
 		for (const file of files) {
 			try {
 				const filePath = path.join(commandsDir, category, file);
-				const imported = await import(filePath);
+				const imported = await import(pathToFileURL(filePath).href);
 				const CommandClass = imported.default;
 				const cmd: Command = new CommandClass(client);
 				cmd.help.category = category;
@@ -71,7 +72,7 @@ async function init(): Promise<void> {
 	for (const file of eventFiles) {
 		const eventName = file.replace(/\.js$/, "");
 		client.logger.log(`Loading Event: ${eventName}`);
-		const imported = await import(path.join(eventsDir, file));
+		const imported = await import(pathToFileURL(path.join(eventsDir, file)).href);
 		const EventClass = imported.default;
 		const event = new EventClass(client);
 		client.on(eventName, (...args: unknown[]) => event.run(...args));
@@ -82,12 +83,14 @@ async function init(): Promise<void> {
 	await client.player.extractors.loadMulti(DefaultExtractors);
 	client.logger.log("Loaded discord-player default extractors.", "log");
 
-	await client.login(config.token);
-
+	// Connect to MongoDB and load translations before logging in so clientReady
+	// handlers and incoming interactions never race against an uninitialized DB or i18n map.
 	await mongoose.connect(config.mongoDB);
 	client.logger.log("Connected to the MongoDB database.", "log");
 
 	client.translations = await loadLanguages();
+
+	await client.login(config.token);
 }
 
 init().catch((err) => {

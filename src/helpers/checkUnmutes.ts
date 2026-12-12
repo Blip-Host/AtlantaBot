@@ -6,6 +6,8 @@ export function initUnmuteChecker(client: Atlanta): void {
 		for (const member of members) {
 			client.databaseCache.mutedUsers.set(`${member.id}${member.guildID}`, member);
 		}
+	}).catch((err) => {
+		client.logger.log(`Failed to load active mutes: ${err}`, "error");
 	});
 
 	setInterval(async () => {

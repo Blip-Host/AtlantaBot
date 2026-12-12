@@ -1,18 +1,14 @@
 import Canvas from "canvas";
 import { AttachmentBuilder, type GuildMember, type PartialGuildMember } from "discord.js";
-import { resolve } from "path";
 import type Atlanta from "../base/Atlanta.js";
-
-Canvas.registerFont(resolve("./assets/fonts/theboldfont.ttf"), { family: "Bold" });
-Canvas.registerFont(resolve("./assets/fonts/SketchMatch.ttf"), { family: "SketchMatch" });
 
 function applyText(canvas: Canvas.Canvas, text: string, defaultFontSize: number): string {
 	const ctx = canvas.getContext("2d");
 	let size = defaultFontSize;
 	do {
 		size -= 10;
-		ctx.font = `${size}px Bold`;
-	} while (ctx.measureText(text).width > 600);
+		ctx.font = `bold ${size}px sans-serif`;
+	} while (ctx.measureText(text).width > 600 && size > 12);
 	return ctx.font;
 }
 
@@ -61,19 +57,19 @@ export default class GuildMemberRemoveEvent {
 			ctx.font = applyText(canvas, goodbyeText, 53);
 			ctx.fillText(goodbyeText, canvas.width - 690, canvas.height - 65);
 
-			ctx.font = "40px Bold";
+			ctx.font = "bold 40px sans-serif";
 			ctx.fillText(member.user.discriminator, canvas.width - 623, canvas.height - 178);
-			ctx.font = "22px Bold";
+			ctx.font = "bold 22px sans-serif";
 			ctx.fillText(
 				translate("administration/goodbye:IMG_NB", { memberCount: member.guild.memberCount }),
 				40,
 				canvas.height - 50
 			);
 			ctx.fillStyle = "#44d14a";
-			ctx.font = "75px SketchMatch";
+			ctx.font = "bold 75px sans-serif";
 			ctx.fillText("#", canvas.width - 690, canvas.height - 165);
 
-			ctx.font = "90px Bold";
+			ctx.font = "bold 90px sans-serif";
 			ctx.strokeStyle = "#1d2124";
 			ctx.lineWidth = 15;
 			const title = translate("administration/goodbye:TITLE");

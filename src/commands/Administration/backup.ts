@@ -1,10 +1,12 @@
+import fs from "node:fs";
+import path from "node:path";
 import {
 	ChatInputCommandInteraction,
 	EmbedBuilder,
 	PermissionFlagsBits,
 	SlashCommandBuilder,
 } from "discord.js";
-import backup from "discord-backup";
+import backup, { setStorageFolder } from "discord-backup";
 import { Command } from "../../base/Command.js";
 import type Atlanta from "../../base/Atlanta.js";
 import type { CommandData } from "../../types/index.js";
@@ -36,6 +38,11 @@ export default class Backup extends Command {
 			memberPermissions: [PermissionFlagsBits.Administrator],
 			botPermissions: [PermissionFlagsBits.Administrator],
 		});
+
+		// Store guild backups under DATA_DIR instead of inside read-only node_modules.
+		const backupDir = path.resolve(client.config.dataDir, "backups");
+		fs.mkdirSync(backupDir, { recursive: true });
+		setStorageFolder(backupDir);
 	}
 
 	async run(interaction: ChatInputCommandInteraction, data: CommandData) {

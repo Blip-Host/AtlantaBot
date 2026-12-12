@@ -31,6 +31,7 @@ export interface BotConfig {
 		failureURL: string;
 	};
 	mongoDB: string;
+	dataDir: string;
 	embed: {
 		color: `#${string}`;
 		footer: string;

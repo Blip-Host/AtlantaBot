@@ -1,10 +1,10 @@
 # Bot Configuration
 config.js
+.env
 .env.keys
 
 # Node modules
 node_modules
-package-lock.json
 yarn.lock
 
 # Bower vendored assets

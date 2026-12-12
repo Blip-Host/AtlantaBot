@@ -5,17 +5,18 @@
     "type": "module",
     "main": "dist/index.js",
     "scripts": {
-        "build": "tsc",
+        "build": "tsc && npm run postinstall",
         "start": "node dist/index.js",
         "dev": "tsx watch src/index.ts",
-        "lint": "eslint src/ --ext .ts"
+        "lint": "eslint src/ --ext .ts",
+        "postinstall": "node -e \"require('node:fs').mkdirSync('node_modules/discord-backup/lib/backups', { recursive: true })\""
     },
     "repository": {
         "type": "git",
         "url": "git+https://github.com/Androz2091/AtlantaBot.git"
     },
     "author": "Androz2091",
-    "license": "ISC",
+    "license": "GPL-3.0-only",
     "bugs": {
         "url": "https://github.com/Androz2091/AtlantaBot/issues"
     },
@@ -26,6 +27,7 @@
         "@dotenvx/dotenvx": "^1.34.0",
         "@sentry/node": "^9.0.0",
         "@sindresorhus/slugify": "^3.0.0",
+        "@snazzah/davey": "^0.2.1",
         "@top-gg/sdk": "^3.1.6",
         "@vitalets/google-translate-api": "^9.2.0",
         "ascii-table": "0.0.9",

@@ -2,11 +2,13 @@ import { EmbedBuilder } from "discord.js";
 import type Atlanta from "../base/Atlanta.js";
 
 export function initRemindChecker(client: Atlanta): void {
-	client.usersData.find({ reminds: { $gt: [] } }).then((users) => {
+	client.usersData.find({ "reminds.0": { $exists: true } }).then((users) => {
 		for (const user of users) {
 			if (!client.users.cache.has(user.id)) client.users.fetch(user.id).catch(() => {});
 			client.databaseCache.usersReminds.set(user.id, user);
 		}
+	}).catch((err) => {
+		client.logger.log(`Failed to load pending reminders: ${err}`, "error");
 	});
 
 	setInterval(async () => {

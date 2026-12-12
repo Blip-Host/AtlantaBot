@@ -1,5 +1,10 @@
-import "@dotenvx/dotenvx/config";
+import fs from "node:fs";
+import dotenvx from "@dotenvx/dotenvx";
 import type { BotConfig } from "./types/index.js";
+
+if (fs.existsSync(".env")) {
+	dotenvx.config();
+}
 
 function env(key: string, fallback?: string): string {
 	const value = process.env[key] ?? fallback;
@@ -23,6 +28,7 @@ export const config: BotConfig = {
 		failureURL: env("DASHBOARD_FAILURE_URL", "http://localhost:8080"),
 	},
 	mongoDB: env("MONGODB_URI", "mongodb://localhost:27017/AtlantaBot"),
+	dataDir: env("DATA_DIR", "."),
 	embed: {
 		color: (env("EMBED_COLOR", "#0091fc") || "#0091fc") as `#${string}`,
 		footer: env("EMBED_FOOTER", "Atlanta | Open Source"),
